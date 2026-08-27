@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "Insta Downloader",
+    "slug": "insta-downloader",
+    "scheme": "instadl",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-screen.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.personal.instadl"
+    },
+    "android": {
+      "package": "com.personal.instadl",
+      "usesCleartextTraffic": true,
+      "permissions": [
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_EXTERNAL_STORAGE",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow this app to save downloaded videos to your gallery."
+        }
+      ],
+      [
+        "expo-share-intent",
+        {
+          "ios": {
+            "AppGroup": "group.com.personal.instadl"
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "ShareExtension",
+                  "bundleIdentifier": "com.personal.instadl.share-extension",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.personal.instadl"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "projectId": "e5127c88-e7ec-4bef-9fa1-5373861f3009"
+      }
+    }
+  }
+}
